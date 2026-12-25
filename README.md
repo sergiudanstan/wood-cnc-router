@@ -12,7 +12,7 @@ Nesting router for sheet material. A moving gantry carries a 12 kW spindle, a ni
 
 | Item | Value |
 |---|---|
-| Gantry travel, X | 2850 mm |
+| Gantry travel, X | 2730 mm |
 | Saddle travel, Y | 1270 mm |
 | Spindle lift | 146 mm |
 | Boring block lift | 236 mm |
@@ -31,7 +31,7 @@ Routing, chips, vacuum hold-down and sound are illustrated, not simulated. The t
 ## What was checked
 
 - Start position: no parts overlap (exact check by the CAD kernel).
-- Each axis moved on its own through its travel, sampled at intervals. The only contact left is the tools, brush skirt and pusher meeting the sheet, spoil board, table or hood. This sweep ran before the outer fences were extended.
+- Each axis moved on its own through its travel, sampled at intervals. The only contact left is the tools, brush skirt and pusher meeting the sheet, spoil board, table or hood.
 - The full cycle ran in the physics simulation and every axis reached its target.
 
 Not checked: strength, stiffness, vibration, welds, bolts, anchoring, cutting forces, and combinations of axis positions outside the cycle.

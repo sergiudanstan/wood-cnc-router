@@ -94,7 +94,7 @@ assembly "Wood CNC router" {
   frame pin_place_5 = place(origin: [600 mm, -711 mm, 755 mm], z: [0, 0, 1], x: [1, 0, 0])
   joint pin_drop_5 = prismatic(pin_place_5, pins[5].up, same_way: true, follows: pin_drop, ratio: 1, at: 0 mm)
   frame x_home = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
-  joint gantry_x = prismatic(x_home, gantry.along, same_way: true, limit: -1350..1500 mm, at: 0 mm)
+  joint gantry_x = prismatic(x_home, gantry.along, same_way: true, limit: -1350..1380 mm, at: 0 mm)
   joint x_drive_front_seat = fixed(gantry.o, x_drive_front.o, same_way: true)
   joint x_drive_rear_seat = fixed(gantry.o, x_drive_rear.o, same_way: true)
   joint y_bearings_seat = fixed(gantry.o, y_bearings.o, same_way: true)
