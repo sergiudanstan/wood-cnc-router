@@ -6,6 +6,8 @@
 
 Nesting router for sheet material. A moving gantry carries a 12 kW spindle, a nine-spindle boring block and a sheet pusher over a six-zone vacuum table.
 
+**[Film (MP4)](https://github.com/sergiudanstan/wood-cnc-router/releases/download/film-1/wood-cnc-router.mp4)**, recorded from the interactive simulation.
+
 ![Views](images/views.png)
 
 ## Main data
