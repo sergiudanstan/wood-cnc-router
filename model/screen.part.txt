@@ -1,0 +1,12 @@
+partdown 3
+part "Control screen" {
+  material "Glass" (density: 2500 kg/m3)
+  color "#12303a"
+  bought
+
+  param width = 440 mm in 400..460 mm "Screen width"
+  // Touch screen
+  sketch screen_plan on yz(2430 mm) { outline = polygon([[-1372 mm, 1130.5 mm], [-1363.5 mm, 1129.5 mm], [-1321.2 mm, 1519.5 mm], [-1329 mm, 1520.5 mm]]) }
+  screen = extrude(screen_plan, width)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

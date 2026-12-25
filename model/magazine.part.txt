@@ -1,0 +1,18 @@
+partdown 3
+part "Tool carousel" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 36 kg
+  color "#b9bfc4"
+  made by machine
+
+  param d = 420 mm in 380..420 mm "Carousel diameter"
+  // Fork disc
+  sketch disc_plan on xy { outline = circle(d: d) - spin(slot(from: [175 mm, 0], to: [240 mm, 0], width: 45 mm), count: 8) }
+  disc = extrude(disc_plan, 14 mm)
+  // Hub
+  sketch hub_plan on xy(12 mm) { outline = circle(d: 110 mm, center: [0, 0]) }
+  hub = extrude(hub_plan, 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

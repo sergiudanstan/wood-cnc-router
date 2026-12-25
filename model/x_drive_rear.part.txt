@@ -1,0 +1,21 @@
+partdown 3
+part "Gantry drive, rear" {
+  material "Cast iron" (density: 4500 kg/m3)
+  color "#2a2e33"
+  bought
+
+  param motor_h = 190 mm in 180..200 mm "Motor height"
+  // Bracket
+  sketch bracket_plan on xy(880 mm) { outline = rect(120 mm, 120 mm, center: [0, 1130 mm], corner: 8 mm) }
+  bracket = extrude(bracket_plan, 20 mm)
+  // Output bearing
+  sketch snout_plan on xy(820 mm) { outline = circle(d: 50 mm, center: [0, 1130 mm]) }
+  snout = extrude(snout_plan, 62 mm)
+  // Planetary gearbox
+  sketch gearbox_plan on xy(898 mm) { outline = rect(96 mm, 96 mm, center: [0, 1130 mm], corner: 10 mm) }
+  gearbox = extrude(gearbox_plan, 87 mm)
+  // Servo motor
+  sketch motor_plan on xy(984 mm) { outline = rect(90 mm, 90 mm, center: [0, 1130 mm], corner: 12 mm) }
+  motor = extrude(motor_plan, motor_h)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

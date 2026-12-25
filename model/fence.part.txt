@@ -1,0 +1,27 @@
+partdown 3
+part "Guard fence" {
+  material "1018 steel"
+  color "#f0b323"
+  made by saw then weld then coat
+
+  param height = 1800 mm in 1700..1900 mm "Fence height"
+  // Floor plates
+  sketch plates_plan on xy { outline = repeat(rect(140 mm, 140 mm, center: [0, 0], corner: 8 mm), at: [[-2080 mm, 2080 mm], [-693 mm, 2080 mm], [693 mm, 2080 mm], [2080 mm, 2080 mm], [-2080 mm, 600 mm], [-2080 mm, -300 mm], [-2080 mm, -1230 mm]]) }
+  plates = extrude(plates_plan, 14 mm)
+  // Posts
+  sketch posts_plan on xy(10 mm) { outline = repeat(rect(60 mm, 60 mm, center: [0, 0], corner: 6 mm), at: [[-2080 mm, 2080 mm], [-693 mm, 2080 mm], [693 mm, 2080 mm], [2080 mm, 2080 mm], [-2080 mm, 600 mm], [-2080 mm, -300 mm], [-2080 mm, -1230 mm]]) }
+  posts = extrude(posts_plan, height)
+  // Rails
+  sketch bars_plan on xz(-2095 mm) { outline = rect(4160 mm, 30 mm, center: [0, 180 mm])+rect(4160 mm, 30 mm, center: [0, 1000 mm])+rect(4160 mm, 30 mm, center: [0, 1760 mm]) }
+  bars = extrude(bars_plan, 30 mm)
+  // Mesh wires
+  sketch wires_plan on xy(180 mm) { outline = repeat(circle(d: 8 mm), at: [[-2020 mm, 2080 mm], [-1940 mm, 2080 mm], [-1860 mm, 2080 mm], [-1780 mm, 2080 mm], [-1700 mm, 2080 mm], [-1620 mm, 2080 mm], [-1540 mm, 2080 mm], [-1460 mm, 2080 mm], [-1380 mm, 2080 mm], [-1300 mm, 2080 mm], [-1220 mm, 2080 mm], [-1140 mm, 2080 mm], [-1060 mm, 2080 mm], [-980 mm, 2080 mm], [-900 mm, 2080 mm], [-820 mm, 2080 mm], [-740 mm, 2080 mm], [-660 mm, 2080 mm], [-580 mm, 2080 mm], [-500 mm, 2080 mm], [-420 mm, 2080 mm], [-340 mm, 2080 mm], [-260 mm, 2080 mm], [-180 mm, 2080 mm], [-100 mm, 2080 mm], [-20 mm, 2080 mm], [60 mm, 2080 mm], [140 mm, 2080 mm], [220 mm, 2080 mm], [300 mm, 2080 mm], [380 mm, 2080 mm], [460 mm, 2080 mm], [540 mm, 2080 mm], [620 mm, 2080 mm], [700 mm, 2080 mm], [780 mm, 2080 mm], [860 mm, 2080 mm], [940 mm, 2080 mm], [1020 mm, 2080 mm], [1100 mm, 2080 mm], [1180 mm, 2080 mm], [1260 mm, 2080 mm], [1340 mm, 2080 mm], [1420 mm, 2080 mm], [1500 mm, 2080 mm], [1580 mm, 2080 mm], [1660 mm, 2080 mm], [1740 mm, 2080 mm], [1820 mm, 2080 mm], [1900 mm, 2080 mm], [1980 mm, 2080 mm]]) }
+  wires = extrude(wires_plan, 1580 mm)
+  // Side rails
+  sketch bars_l_plan on yz(-2095 mm) { outline = rect(3310 mm, 30 mm, center: [425 mm, 180 mm])+rect(3310 mm, 30 mm, center: [425 mm, 1000 mm])+rect(3310 mm, 30 mm, center: [425 mm, 1760 mm]) }
+  bars_l = extrude(bars_l_plan, 30 mm)
+  // Side mesh wires
+  sketch wires_l_plan on xy(180 mm) { outline = repeat(circle(d: 8 mm), at: [[-2080 mm, -1140 mm], [-2080 mm, -1060 mm], [-2080 mm, -980 mm], [-2080 mm, -900 mm], [-2080 mm, -820 mm], [-2080 mm, -740 mm], [-2080 mm, -660 mm], [-2080 mm, -580 mm], [-2080 mm, -500 mm], [-2080 mm, -420 mm], [-2080 mm, -340 mm], [-2080 mm, -260 mm], [-2080 mm, -180 mm], [-2080 mm, -100 mm], [-2080 mm, -20 mm], [-2080 mm, 60 mm], [-2080 mm, 140 mm], [-2080 mm, 220 mm], [-2080 mm, 300 mm], [-2080 mm, 380 mm], [-2080 mm, 460 mm], [-2080 mm, 540 mm], [-2080 mm, 700 mm], [-2080 mm, 780 mm], [-2080 mm, 860 mm], [-2080 mm, 940 mm], [-2080 mm, 1020 mm], [-2080 mm, 1100 mm], [-2080 mm, 1180 mm], [-2080 mm, 1260 mm], [-2080 mm, 1340 mm], [-2080 mm, 1420 mm], [-2080 mm, 1500 mm], [-2080 mm, 1580 mm], [-2080 mm, 1660 mm], [-2080 mm, 1740 mm], [-2080 mm, 1820 mm], [-2080 mm, 1900 mm], [-2080 mm, 1980 mm]]) }
+  wires_l = extrude(wires_l_plan, 1580 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

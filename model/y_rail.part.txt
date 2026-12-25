@@ -1,0 +1,12 @@
+partdown 3
+part "Saddle rail, size 30" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param length = 1820 mm in 1700..1840 mm "Rail length"
+  // Profiled rail
+  sketch rail_plan on xz(-910 mm) { outline = polygon([[0, -14 mm], [0, 14 mm], [-10 mm, 14 mm], [-15 mm, 10 mm], [-20 mm, 10 mm], [-24 mm, 14 mm], [-32 mm, 14 mm], [-32 mm, -14 mm], [-24 mm, -14 mm], [-20 mm, -10 mm], [-15 mm, -10 mm], [-10 mm, -14 mm]]) }
+  rail = extrude(rail_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

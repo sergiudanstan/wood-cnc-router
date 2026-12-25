@@ -1,0 +1,39 @@
+partdown 3
+part "Saddle" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 85 kg
+  color "#b9bfc4"
+  made by machine
+
+  param width = 420 mm in 400..440 mm "Saddle width"
+  // Saddle plate
+  sketch plate_plan on yz(-170 mm) { outline = rect(width, 330 mm, center: [0, 1290 mm], corner: 12 mm) }
+  plate = extrude(plate_plan, 30 mm)
+  // Rail carriages
+  sketch carriages_plan on yz(-141 mm) { outline = rect(90 mm, 60 mm, center: [-150 mm, 1175 mm], corner: 5 mm)+rect(90 mm, 60 mm, center: [-150 mm, 1405 mm], corner: 5 mm)+rect(90 mm, 60 mm, center: [150 mm, 1175 mm], corner: 5 mm)+rect(90 mm, 60 mm, center: [150 mm, 1405 mm], corner: 5 mm) }
+  carriages = extrude(carriages_plan, 47 mm)
+  // Running slots
+  sketch slots_plan on xz(215 mm) { outline = rect(34 mm, 28.8 mm, center: [-101 mm, 1175 mm])+rect(34 mm, 28.8 mm, center: [-101 mm, 1405 mm]) }
+  slots = cut(slots_plan, depth: 430 mm)
+  // Ball nut housing
+  sketch nut_plan on yz(-141 mm) { outline = rect(110 mm, 80 mm, center: [0, 1290 mm], corner: 8 mm) }
+  nut = extrude(nut_plan, 40 mm)
+  // Clearance on the screw
+  sketch nut_bore_plan on xz(60 mm) { outline = circle(d: 33.5 mm, center: [-120 mm, 1290 mm]) }
+  nut_bore = cut(nut_bore_plan, depth: 120 mm)
+  // Rails for the spindle slide
+  sketch z_rails_plan on yz(-196 mm) { outline = repeat(rect(20 mm, 330 mm, center: [0, 0]), at: [[-150 mm, 1290 mm], [-30 mm, 1290 mm]]) }
+  z_rails = extrude(z_rails_plan, 27 mm)
+  // Pusher cylinder
+  sketch push_cyl_plan on xy(1150 mm) { outline = rect(56 mm, 90 mm, center: [-198 mm, -240 mm], corner: 8 mm) - circle(d: 25 mm, center: [-200 mm, -250 mm]) }
+  push_cyl = extrude(push_cyl_plan, 260 mm)
+  // Rails for the boring block
+  sketch bore_rails_plan on yz(-196 mm) { outline = repeat(rect(16 mm, 330 mm, center: [0, 0]), at: [[90 mm, 1290 mm], [170 mm, 1290 mm]]) }
+  bore_rails = extrude(bore_rails_plan, 27 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame zs = place(origin: [-300 mm, -90 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zb = place(origin: [-270 mm, 130 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zp = place(origin: [-200 mm, -250 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

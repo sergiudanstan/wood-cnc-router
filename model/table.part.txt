@@ -1,0 +1,21 @@
+partdown 3
+part "Vacuum table" {
+  material "Phenolic" (density: 1400 kg/m3)
+  color "#6b4a34"
+  made by machine
+
+  param thick = 40 mm in 30..40 mm "Table thickness"
+  // Phenolic plate
+  sketch plate_plan on xy(715 mm) { outline = rect(3100 mm, 1536 mm, center: [0, 0], corner: 10 mm) }
+  plate = extrude(plate_plan, thick)
+  // Vacuum channels
+  sketch grid_plan on xy(755 mm) { outline = repeat(rect(2990 mm, 5 mm, center: [0, 0]), at: [[0, -720 mm], [0, -660 mm], [0, -600 mm], [0, -540 mm], [0, -480 mm], [0, -420 mm], [0, -360 mm], [0, -300 mm], [0, -240 mm], [0, -180 mm], [0, -120 mm], [0, -60 mm], [0, 0], [0, 60 mm], [0, 120 mm], [0, 180 mm], [0, 240 mm], [0, 300 mm], [0, 360 mm], [0, 420 mm], [0, 480 mm], [0, 540 mm], [0, 600 mm], [0, 660 mm], [0, 720 mm]]) + repeat(rect(5 mm, 1450 mm, center: [0, 0]), at: [[-1470 mm, 0], [-1410 mm, 0], [-1350 mm, 0], [-1290 mm, 0], [-1230 mm, 0], [-1170 mm, 0], [-1110 mm, 0], [-1050 mm, 0], [-990 mm, 0], [-930 mm, 0], [-870 mm, 0], [-810 mm, 0], [-750 mm, 0], [-690 mm, 0], [-630 mm, 0], [-570 mm, 0], [-510 mm, 0], [-450 mm, 0], [-390 mm, 0], [-330 mm, 0], [-270 mm, 0], [-210 mm, 0], [-150 mm, 0], [-90 mm, 0], [-30 mm, 0], [30 mm, 0], [90 mm, 0], [150 mm, 0], [210 mm, 0], [270 mm, 0], [330 mm, 0], [390 mm, 0], [450 mm, 0], [510 mm, 0], [570 mm, 0], [630 mm, 0], [690 mm, 0], [750 mm, 0], [810 mm, 0], [870 mm, 0], [930 mm, 0], [990 mm, 0], [1050 mm, 0], [1110 mm, 0], [1170 mm, 0], [1230 mm, 0], [1290 mm, 0], [1350 mm, 0], [1410 mm, 0], [1470 mm, 0]]) }
+  grid = cut(grid_plan, depth: 6 mm)
+  // Vacuum ports, six zones
+  sketch ports_plan on xy(756 mm) { outline = repeat(circle(d: 24 mm), at: [[-1230 mm, -420 mm], [-1230 mm, 420 mm], [-690 mm, -420 mm], [-690 mm, 420 mm], [-150 mm, -420 mm], [-150 mm, 420 mm], [390 mm, -420 mm], [390 mm, 420 mm], [930 mm, -420 mm], [930 mm, 420 mm], [1410 mm, -420 mm], [1410 mm, 420 mm]]) }
+  ports = cut(ports_plan, depth: 20 mm)
+  // Holes for the locating pins
+  sketch pin_holes_plan on xy(756 mm) { outline = repeat(circle(d: 26 mm), at: [[-1481 mm, -450 mm], [-1481 mm, -50 mm], [-1481 mm, 350 mm], [-1100 mm, -711 mm], [0, -711 mm], [600 mm, -711 mm]]) }
+  pin_holes = cut(pin_holes_plan, depth: 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

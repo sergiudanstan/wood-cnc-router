@@ -1,0 +1,23 @@
+partdown 3
+part "Outfeed frame" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 110 kg
+  color "#39434c"
+  made by saw then weld then coat
+
+  param length = 1500 mm in 1400..1600 mm "Table length"
+  // Feet
+  sketch feet_plan on xy { outline = repeat(rect(120 mm, 120 mm, center: [0, 0], corner: 8 mm), at: [[2050 mm, -760 mm], [2050 mm, 760 mm], [3350 mm, -760 mm], [3350 mm, 760 mm]]) }
+  feet = extrude(feet_plan, 14 mm)
+  // Legs
+  sketch legs_plan on xy(10 mm) { outline = repeat(rect(70 mm, 70 mm, center: [0, 0], corner: 6 mm), at: [[2050 mm, -760 mm], [2050 mm, 760 mm], [3350 mm, -760 mm], [3350 mm, 760 mm]]) }
+  legs = extrude(legs_plan, 660 mm)
+  // Side rails
+  sketch sides_plan on xy(660 mm) { outline = rect(length, 50 mm, center: [2700 mm, -760 mm]) + rect(length, 50 mm, center: [2700 mm, 760 mm]) }
+  sides = extrude(sides_plan, 100 mm)
+  // Ties
+  sketch ties_plan on xy(200 mm) { outline = repeat(rect(50 mm, 1480 mm, center: [0, 0]), at: [[2050 mm, 0], [3350 mm, 0]]) }
+  ties = extrude(ties_plan, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

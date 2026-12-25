@@ -1,0 +1,22 @@
+partdown 3
+part "Compression cutter, 16 mm" {
+  material "4140 steel"
+  color "#c9a24a"
+  bought
+
+  param reach = 120 mm in 110..130 mm "Cutter reach"
+  // HSK holder
+  sketch holder_plan on xy(-40 mm) { outline = circle(d: 56 mm, center: [0, 0]) }
+  holder = extrude(holder_plan, 40 mm)
+  // Collet nut
+  sketch nut_plan on xy(-62 mm) { outline = circle(d: 44 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 24 mm)
+  // Cutter
+  sketch shank_plan on xy(-120 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 60 mm)
+  // Flutes
+  sketch flutes_plan on xy(-70 mm) { outline = repeat(circle(d: 6 mm), at: [[7 mm, 0], [-7 mm, 0]]) }
+  flutes = cut(flutes_plan, depth: 51 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

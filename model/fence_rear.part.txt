@@ -1,0 +1,27 @@
+partdown 3
+part "Outfeed fence, rear" {
+  material "1018 steel"
+  color "#f0b323"
+  made by saw then weld then coat
+
+  param height = 1800 mm in 1700..1900 mm "Fence height"
+  // Floor plates
+  sketch plates_plan on xy { outline = repeat(rect(140 mm, 140 mm, center: [0, 0], corner: 8 mm), at: [[2080 mm, 1900 mm], [2080 mm, 900 mm], [2790 mm, 900 mm], [3500 mm, 900 mm]]) }
+  plates = extrude(plates_plan, 14 mm)
+  // Posts
+  sketch posts_plan on xy(10 mm) { outline = repeat(rect(60 mm, 60 mm, center: [0, 0], corner: 6 mm), at: [[2080 mm, 1900 mm], [2080 mm, 900 mm], [2790 mm, 900 mm], [3500 mm, 900 mm]]) }
+  posts = extrude(posts_plan, height)
+  // Rails along the rollers
+  sketch bars_plan on xz(-915 mm) { outline = rect(1420 mm, 30 mm, center: [2790 mm, 180 mm])+rect(1420 mm, 30 mm, center: [2790 mm, 1000 mm])+rect(1420 mm, 30 mm, center: [2790 mm, 1760 mm]) }
+  bars = extrude(bars_plan, 30 mm)
+  // Rails to the machine
+  sketch bars_side_plan on yz(2065 mm) { outline = rect(1000 mm, 30 mm, center: [1400 mm, 180 mm])+rect(1000 mm, 30 mm, center: [1400 mm, 1000 mm])+rect(1000 mm, 30 mm, center: [1400 mm, 1760 mm]) }
+  bars_side = extrude(bars_side_plan, 30 mm)
+  // Mesh wires
+  sketch wires_plan on xy(180 mm) { outline = repeat(circle(d: 8 mm), at: [[2150 mm, 900 mm], [2230 mm, 900 mm], [2310 mm, 900 mm], [2390 mm, 900 mm], [2470 mm, 900 mm], [2550 mm, 900 mm], [2630 mm, 900 mm], [2710 mm, 900 mm], [2870 mm, 900 mm], [2950 mm, 900 mm], [3030 mm, 900 mm], [3110 mm, 900 mm], [3190 mm, 900 mm], [3270 mm, 900 mm], [3350 mm, 900 mm], [3430 mm, 900 mm]]) }
+  wires = extrude(wires_plan, 1580 mm)
+  // Side mesh wires
+  sketch wires_side_plan on xy(180 mm) { outline = repeat(circle(d: 8 mm), at: [[2080 mm, 975 mm], [2080 mm, 1055 mm], [2080 mm, 1135 mm], [2080 mm, 1215 mm], [2080 mm, 1295 mm], [2080 mm, 1375 mm], [2080 mm, 1455 mm], [2080 mm, 1535 mm], [2080 mm, 1615 mm], [2080 mm, 1695 mm], [2080 mm, 1775 mm], [2080 mm, 1855 mm]]) }
+  wires_side = extrude(wires_side_plan, 1580 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

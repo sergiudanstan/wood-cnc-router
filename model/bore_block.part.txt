@@ -1,0 +1,33 @@
+partdown 3
+part "Boring block, 9 spindles" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 38 kg
+  color "#e9ebea"
+  bought
+
+  param height = 230 mm in 210..240 mm "Block height"
+  // Slide plate
+  sketch plate_plan on xy(1110 mm) { outline = rect(20 mm, 140 mm, center: [-222 mm, 130 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, 400 mm)
+  // Lower carriages
+  sketch shoes_plan on xy(1150 mm) { outline = rect(34 mm, 36 mm, center: [-199 mm, 90 mm], corner: 3 mm) - rect(30 mm, 16.8 mm, center: [-184 mm, 90 mm])+rect(34 mm, 36 mm, center: [-199 mm, 170 mm], corner: 3 mm) - rect(30 mm, 16.8 mm, center: [-184 mm, 170 mm]) }
+  shoes = extrude(shoes_plan, 100 mm)
+  // Upper carriages
+  sketch shoes_b_plan on xy(1330 mm) { outline = rect(34 mm, 36 mm, center: [-199 mm, 90 mm], corner: 3 mm) - rect(30 mm, 16.8 mm, center: [-184 mm, 90 mm])+rect(34 mm, 36 mm, center: [-199 mm, 170 mm], corner: 3 mm) - rect(30 mm, 16.8 mm, center: [-184 mm, 170 mm]) }
+  shoes_b = extrude(shoes_b_plan, 100 mm)
+  // Gear housing
+  sketch gearbox_plan on xy(1090 mm) { outline = rect(150 mm, 176 mm, center: [-290 mm, 130 mm], corner: 14 mm) }
+  gearbox = extrude(gearbox_plan, height)
+  // Motor
+  sketch motor_plan on xy(1318 mm) { outline = circle(d: 120 mm, center: [-290 mm, 130 mm]) }
+  motor = extrude(motor_plan, 170 mm)
+  // Drill chucks
+  sketch chucks_plan on xy(1068 mm) { outline = repeat(circle(d: 20 mm), at: [[-334 mm, 130 mm], [-302 mm, 130 mm], [-270 mm, 130 mm], [-238 mm, 130 mm], [-206 mm, 130 mm], [-270 mm, 66 mm], [-270 mm, 98 mm], [-270 mm, 162 mm], [-270 mm, 194 mm]]) }
+  chucks = extrude(chucks_plan, 24 mm)
+  // Drills
+  sketch drills_plan on xy(1000 mm) { outline = repeat(circle(d: 8 mm), at: [[-334 mm, 130 mm], [-302 mm, 130 mm], [-270 mm, 130 mm], [-238 mm, 130 mm], [-206 mm, 130 mm], [-270 mm, 66 mm], [-270 mm, 98 mm], [-270 mm, 162 mm], [-270 mm, 194 mm]]) }
+  drills = extrude(drills_plan, 70 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [-270 mm, 130 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

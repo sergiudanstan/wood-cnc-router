@@ -1,0 +1,14 @@
+partdown 3
+part "Extraction duct" {
+  material "304 stainless"
+  color "#c6cbce"
+  bought
+
+  param d = 160 mm in 150..180 mm "Duct diameter"
+  // Overhead duct, a flexible hose joins it to the hood
+  main = tube(along: [[559.5 mm, 1650 mm, 1500 mm], [250 mm, 1650 mm, 1500 mm], [250 mm, 1650 mm, 2350 mm], [250 mm, 0, 2350 mm]], d: d, bend: 200 mm)
+  // Hose swivel
+  sketch swivel_plan on xy(2230 mm) { outline = circle(d: 190 mm, center: [250 mm, 60 mm]) }
+  swivel = extrude(swivel_plan, 90 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

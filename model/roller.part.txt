@@ -1,0 +1,15 @@
+partdown 3
+part "Roller, 60 mm" {
+  material "1018 steel"
+  color "#dfe3e6"
+  bought
+
+  param d = 60 mm in 50..60 mm "Roller diameter"
+  // Roller
+  sketch tube_plan on xz(-730 mm) { outline = circle(d: d, center: [0, 0]) }
+  tube = extrude(tube_plan, 1460 mm)
+  // Axle
+  sketch axle_plan on xz(-734 mm) { outline = circle(d: 16 mm, center: [0, 0]) }
+  axle = extrude(axle_plan, 1468 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

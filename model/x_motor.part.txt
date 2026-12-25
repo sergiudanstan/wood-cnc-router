@@ -1,0 +1,14 @@
+partdown 3
+part "Saddle motor" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 9 kg
+  color "#2a2e33"
+  bought
+
+  param length = 160 mm in 150..180 mm "Motor length"
+  // Servo motor
+  sketch body_plan on xz(930.5 mm) { outline = rect(78 mm, 90 mm, center: [-120 mm, 1290 mm], corner: 10 mm) }
+  body = extrude(body_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

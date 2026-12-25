@@ -1,0 +1,37 @@
+partdown 3
+part "Gantry" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 620 kg
+  color "#e2722b"
+  made by saw then weld then machine then coat
+
+  param depth = 260 mm in 240..260 mm "Beam depth"
+  // Box beam
+  sketch beam_plan on xz(-1060 mm) { outline = rect(depth, 330 mm, center: [60 mm, 1290 mm], corner: 14 mm) }
+  beam = extrude(beam_plan, 2120 mm)
+  // Left upright
+  sketch uprights_plan on xz(-1070 mm) { outline = polygon([[-250 mm, 836 mm], [250 mm, 836 mm], [250 mm, 900 mm], [190 mm, 1455 mm], [-70 mm, 1455 mm], [-70 mm, 1205 mm], [-150 mm, 1060 mm], [-250 mm, 900 mm]], corner: 18 mm) }
+  uprights = extrude(uprights_plan, 90 mm)
+  // Right upright
+  sketch uprights_b_plan on xz(980 mm) { outline = polygon([[-250 mm, 836 mm], [250 mm, 836 mm], [250 mm, 900 mm], [190 mm, 1455 mm], [-70 mm, 1455 mm], [-70 mm, 1205 mm], [-150 mm, 1060 mm], [-250 mm, 900 mm]], corner: 18 mm) }
+  uprights_b = extrude(uprights_b_plan, 90 mm)
+  // Feet on the carriages
+  sketch shoes_plan on xy(828 mm) { outline = repeat(rect(500 mm, 190 mm, center: [0, 0], corner: 12 mm), at: [[0, -945 mm], [0, 945 mm]]) }
+  shoes = extrude(shoes_plan, 34 mm)
+  // Machined pads for the saddle rails
+  sketch pads_plan on yz(-84 mm) { outline = rect(1840 mm, 60 mm, center: [0, 1175 mm], corner: 4 mm)+rect(1840 mm, 60 mm, center: [0, 1405 mm], corner: 4 mm) }
+  pads = extrude(pads_plan, 16 mm)
+  // Cable chain tray
+  sketch chain_tray_plan on xy(1453 mm) { outline = rect(150 mm, 1900 mm, center: [110 mm, 0]) }
+  chain_tray = extrude(chain_tray_plan, 10 mm)
+  // Tray sides
+  sketch chain_lip_plan on xy(1460 mm) { outline = repeat(rect(6 mm, 1900 mm, center: [0, 0]), at: [[38 mm, 0], [182 mm, 0]]) }
+  chain_lip = extrude(chain_lip_plan, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame along = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame screw = place(origin: [-120 mm, 0, 1290 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin_a = place(origin: [0, -1130 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_b = place(origin: [0, 1130 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

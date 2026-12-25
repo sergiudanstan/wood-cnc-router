@@ -1,0 +1,35 @@
+partdown 3
+part "Bed frame" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 1150 kg
+  color "#e9ebea"
+  made by saw then weld then machine then coat
+
+  param length = 3700 mm in 3600..3700 mm "Bed length"
+  // Levelling feet
+  sketch feet_plan on xy { outline = repeat(rect(200 mm, 200 mm, center: [0, 0], corner: 12 mm), at: [[-1650 mm, -820 mm], [-1650 mm, 820 mm], [-550 mm, -820 mm], [-550 mm, 820 mm], [550 mm, -820 mm], [550 mm, 820 mm], [1650 mm, -820 mm], [1650 mm, 820 mm]]) }
+  feet = extrude(feet_plan, 30 mm)
+  // Legs
+  sketch legs_plan on xy(26 mm) { outline = repeat(rect(150 mm, 150 mm, center: [0, 0], corner: 10 mm), at: [[-1650 mm, -820 mm], [-1650 mm, 820 mm], [-550 mm, -820 mm], [-550 mm, 820 mm], [550 mm, -820 mm], [550 mm, 820 mm], [1650 mm, -820 mm], [1650 mm, 820 mm]]) }
+  legs = extrude(legs_plan, 440 mm)
+  // Side beams, carry the rails
+  sketch side_beams_plan on xy(440 mm) { outline = rect(length, 200 mm, center: [0, -870 mm], corner: 10 mm) + rect(length, 200 mm, center: [0, 870 mm], corner: 10 mm) }
+  side_beams = extrude(side_beams_plan, 330 mm)
+  // Cross beams
+  sketch cross_beams_plan on xy(500 mm) { outline = repeat(rect(160 mm, 1700 mm, center: [0, 0]), at: [[-1380 mm, 0], [-900 mm, 0], [-300 mm, 0], [300 mm, 0], [900 mm, 0], [1380 mm, 0]]) }
+  cross_beams = extrude(cross_beams_plan, 215 mm)
+  // Lower ties
+  sketch low_ties_plan on xy(140 mm) { outline = repeat(rect(3300 mm, 70 mm, center: [0, 0]), at: [[0, -820 mm], [0, 820 mm]]) + repeat(rect(70 mm, 1640 mm, center: [0, 0]), at: [[-1650 mm, 0], [1650 mm, 0]]) }
+  low_ties = extrude(low_ties_plan, 80 mm)
+  // Pressed bays
+  sketch front_bays_plan on xz(968 mm) { outline = repeat(rect(560 mm, 150 mm, center: [0, 0], corner: 30 mm), at: [[-1500 mm, 605 mm], [-750 mm, 605 mm], [0, 605 mm], [750 mm, 605 mm], [1500 mm, 605 mm]]) }
+  front_bays = cut(front_bays_plan, depth: 12 mm)
+  // End plate
+  sketch end_plates_plan on yz(-1862 mm) { outline = rect(1940 mm, 330 mm, center: [0, 582 mm], corner: 14 mm) }
+  end_plates = extrude(end_plates_plan, 14 mm)
+  // End plate
+  sketch end_plates_b_plan on yz(1848 mm) { outline = rect(1940 mm, 330 mm, center: [0, 582 mm], corner: 14 mm) }
+  end_plates_b = extrude(end_plates_b_plan, 14 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

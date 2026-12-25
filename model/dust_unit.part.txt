@@ -1,0 +1,29 @@
+partdown 3
+part "Dust collector" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 260 kg
+  color "#e9ebea"
+  made by laser then bend then weld then coat
+
+  param height = 1750 mm in 1600..1800 mm "Housing height"
+  // Feet
+  sketch feet_plan on xy { outline = repeat(rect(90 mm, 90 mm, center: [0, 0], corner: 8 mm), at: [[900 mm, 1360 mm], [900 mm, 1860 mm], [1700 mm, 1360 mm], [1700 mm, 1860 mm]]) }
+  feet = extrude(feet_plan, 120 mm)
+  // Filter housing
+  sketch housing_plan on xy(110 mm) { outline = rect(960 mm, 680 mm, center: [1300 mm, 1610 mm], corner: 20 mm) }
+  housing = extrude(housing_plan, height)
+  // Filter doors
+  sketch doors_plan on xz(-1271 mm) { outline = repeat(rect(420 mm, 1100 mm, center: [0, 0], corner: 12 mm), at: [[1075 mm, 1180 mm], [1525 mm, 1180 mm]]) }
+  doors = extrude(doors_plan, 16 mm)
+  // Chip drawers
+  sketch drawers_plan on xz(-1271 mm) { outline = repeat(rect(420 mm, 300 mm, center: [0, 0], corner: 12 mm), at: [[1075 mm, 400 mm], [1525 mm, 400 mm]]) }
+  drawers = extrude(drawers_plan, 24 mm)
+  // Fan
+  sketch fan_plan on xy(1855 mm) { outline = circle(d: 420 mm, center: [1300 mm, 1650 mm]) }
+  fan = extrude(fan_plan, 230 mm)
+  // Inlet
+  sketch inlet_plan on yz(560 mm) { outline = circle(d: 200 mm, center: [1650 mm, 1500 mm]) }
+  inlet = extrude(inlet_plan, 270 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Ball screw, 32 x 20" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param d = 32 mm in 25..32 mm "Screw diameter"
+  // Screw shaft
+  sketch screw_plan on xz(-880 mm) { outline = circle(d: d, center: [-120 mm, 1290 mm]) }
+  screw = extrude(screw_plan, 1760 mm)
+  // Turned ends
+  sketch ends_plan on xz(-930 mm) { outline = circle(d: 22 mm, center: [-120 mm, 1290 mm]) }
+  ends = extrude(ends_plan, 1860 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [-120 mm, 0, 1290 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

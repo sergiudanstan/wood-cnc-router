@@ -1,0 +1,23 @@
+partdown 3
+part "Operator desk" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 70 kg
+  color "#e9ebea"
+  made by laser then bend then weld then coat
+
+  param height = 1020 mm in 950..1050 mm "Desk height"
+  // Foot
+  sketch foot_plan on xy { outline = rect(420 mm, 420 mm, center: [2650 mm, -1420 mm], corner: 30 mm) }
+  foot = extrude(foot_plan, 24 mm)
+  // Column
+  sketch column_plan on xy(20 mm) { outline = rect(150 mm, 130 mm, center: [2650 mm, -1400 mm], corner: 20 mm) }
+  column = extrude(column_plan, 930 mm)
+  // Sloping desk
+  sketch top_plan on yz(2380 mm) { outline = polygon([[-1640 mm, 930 mm], [-1260 mm, 930 mm], [-1260 mm, 1100 mm], [-1640 mm, 1000 mm]], corner: 8 mm) }
+  top = extrude(top_plan, 540 mm)
+  // Screen housing
+  sketch head_plan on yz(2380 mm) { outline = polygon([[-1370 mm, 1060 mm], [-1280 mm, 1060 mm], [-1220 mm, 1600 mm], [-1310 mm, 1610 mm]], corner: 10 mm) }
+  head = extrude(head_plan, 540 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

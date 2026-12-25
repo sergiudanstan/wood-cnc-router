@@ -1,0 +1,15 @@
+partdown 3
+part "Light curtain posts" {
+  material "6061-T6"
+  color "#f0b323"
+  bought
+
+  param height = 1600 mm in 1500..1700 mm "Post height"
+  // Floor plates
+  sketch plates_plan on xy { outline = repeat(rect(180 mm, 180 mm, center: [0, 0], corner: 10 mm), at: [[-2080 mm, -1400 mm], [2080 mm, -1400 mm]]) }
+  plates = extrude(plates_plan, 14 mm)
+  // Posts
+  sketch posts_plan on xy(10 mm) { outline = repeat(rect(80 mm, 80 mm, center: [0, 0], corner: 8 mm), at: [[-2080 mm, -1400 mm], [2080 mm, -1400 mm]]) }
+  posts = extrude(posts_plan, height)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

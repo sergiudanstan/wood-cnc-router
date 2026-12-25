@@ -1,0 +1,20 @@
+partdown 3
+part "Surfacing cutter" {
+  material "4140 steel"
+  color "#3f7f8a"
+  bought
+
+  param reach = 95 mm in 90..100 mm "Tool reach"
+  // Holder flange
+  sketch holder_plan on xy(14.2 mm) { outline = circle(d: 56 mm, center: [0, 0]) }
+  holder = extrude(holder_plan, 25.8 mm)
+  // Holder neck
+  sketch neck_plan on xy(-24 mm) { outline = circle(d: 40 mm, center: [0, 0]) }
+  neck = extrude(neck_plan, 40 mm)
+  sketch shank_plan on xy(-70 mm) { outline = circle(d: 20 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 48 mm)
+  sketch cutter_plan on xy(-81 mm) { outline = circle(d: 70 mm, center: [0, 0]) }
+  cutter = extrude(cutter_plan, 22 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

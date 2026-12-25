@@ -1,0 +1,24 @@
+partdown 3
+part "Spindle, 12 kW, HSK" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 31 kg
+  color "#8f99a1"
+  bought
+
+  param d = 125 mm in 120..125 mm "Spindle diameter"
+  // Spindle body
+  sketch body_plan on xy(1060 mm) { outline = circle(d: d, center: [-300 mm, -90 mm]) }
+  body = extrude(body_plan, 330 mm)
+  // Spindle nose
+  sketch nose_plan on xy(1030 mm) { outline = circle(d: 88 mm, center: [-300 mm, -90 mm]) }
+  nose = extrude(nose_plan, 32 mm)
+  // Cooling fan
+  sketch fan_plan on xy(1388 mm) { outline = circle(d: 118 mm, center: [-300 mm, -90 mm]) }
+  fan = extrude(fan_plan, 70 mm)
+  // Fan ribs
+  sketch fins_plan on xy(1395 mm) { outline = move(spin(rect(123 mm, 5 mm), count: 6, step: 30 deg), by: [-300 mm, -90 mm]) }
+  fins = extrude(fins_plan, 56 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [-300 mm, -90 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

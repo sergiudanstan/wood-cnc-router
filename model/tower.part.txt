@@ -1,0 +1,15 @@
+partdown 3
+part "Signal tower" {
+  material "ABS"
+  color "#35b45a"
+  bought
+
+  param d = 60 mm in 50..70 mm "Lamp diameter"
+  // Pole
+  sketch pole_plan on xy(1463.1 mm) { outline = circle(d: 22 mm, center: [110 mm, 1010 mm]) }
+  pole = extrude(pole_plan, 140 mm)
+  // Lamp
+  sketch lamp_plan on xy(1600 mm) { outline = circle(d: d, center: [110 mm, 1010 mm]) }
+  lamp = extrude(lamp_plan, 150 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

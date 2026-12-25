@@ -1,0 +1,18 @@
+partdown 3
+part "Vacuum manifold" {
+  material "6061-T6"
+  color "#b9bfc4"
+  bought
+
+  param d = 80 mm in 70..90 mm "Main pipe"
+  // Main pipe
+  sketch main_plan on yz(-1420 mm) { outline = circle(d: d, center: [-150 mm, 360 mm]) }
+  main = extrude(main_plan, 2900 mm)
+  // Risers
+  sketch risers_plan on xy(360 mm) { outline = repeat(circle(d: 50 mm), at: [[-1230 mm, -150 mm], [-690 mm, -150 mm], [-150 mm, -150 mm], [390 mm, -150 mm], [930 mm, -150 mm], [1410 mm, -150 mm]]) }
+  risers = extrude(risers_plan, 90 mm)
+  // Zone valves
+  sketch valves_plan on xy(440 mm) { outline = repeat(rect(90 mm, 90 mm, center: [0, 0], corner: 10 mm), at: [[-1230 mm, -150 mm], [-690 mm, -150 mm], [-150 mm, -150 mm], [390 mm, -150 mm], [930 mm, -150 mm], [1410 mm, -150 mm]]) }
+  valves = extrude(valves_plan, 58 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

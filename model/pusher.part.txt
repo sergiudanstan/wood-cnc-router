@@ -1,0 +1,16 @@
+partdown 3
+part "Sheet pusher" {
+  material "4140 steel"
+  color "#f0b323"
+  bought
+
+  param width = 104 mm in 90..108 mm "Foot width"
+  // Cylinder rod
+  sketch rod_plan on xy(925 mm) { outline = circle(d: 24 mm, center: [-200 mm, -250 mm]) }
+  rod = extrude(rod_plan, 475 mm)
+  // Foot that pushes the sheet edge
+  sketch foot_plan on xy(900 mm) { outline = rect(30 mm, width, center: [-200 mm, -250 mm], corner: 5 mm) }
+  foot = extrude(foot_plan, 28 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [-200 mm, -250 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

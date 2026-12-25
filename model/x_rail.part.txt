@@ -1,0 +1,13 @@
+partdown 3
+part "Gantry rail, size 35" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param length = 3560 mm in 3400..3600 mm "Rail length"
+  // Profiled rail
+  sketch rail_plan on yz(-1780 mm) { outline = polygon([[-17 mm, 0], [17 mm, 0], [17 mm, 12 mm], [12 mm, 17 mm], [12 mm, 23 mm], [17 mm, 29 mm], [17 mm, 38 mm], [-17 mm, 38 mm], [-17 mm, 29 mm], [-12 mm, 23 mm], [-12 mm, 17 mm], [-17 mm, 12 mm]]) }
+  rail = extrude(rail_plan, length)
+  bolts = hole(rail.top, at: row(from: [-1740 mm, 0], to: [1740 mm, 0], count: 44), d: 9 mm, counterbore_d: 14 mm, counterbore_depth: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

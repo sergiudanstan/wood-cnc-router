@@ -1,0 +1,22 @@
+partdown 3
+part "Carousel bracket" {
+  material "1018 steel"
+  color "#39434c"
+  made by saw then weld then machine then coat
+
+  param t = 24 mm in 20..30 mm "Arm thickness"
+  // Arm
+  sketch arm_plan on xy(1100 mm) { outline = rect(260 mm, 120 mm, center: [300 mm, 760 mm], corner: 12 mm) }
+  arm = extrude(arm_plan, t)
+  // Mounting plate on the beam
+  sketch plate_plan on yz(190 mm) { outline = rect(120 mm, 220 mm, center: [760 mm, 1205 mm], corner: 8 mm) }
+  plate = extrude(plate_plan, 16 mm)
+  // Indexing motor
+  sketch motor_plan on xy(1122 mm) { outline = rect(100 mm, 100 mm, center: [400 mm, 760 mm], corner: 12 mm) }
+  motor = extrude(motor_plan, 130 mm)
+  // Shaft
+  sketch shaft_plan on xy(1042 mm) { outline = circle(d: 30 mm, center: [400 mm, 760 mm]) }
+  shaft = extrude(shaft_plan, 60 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame ax = place(origin: [400 mm, 760 mm, 980 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

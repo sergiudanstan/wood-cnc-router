@@ -1,0 +1,26 @@
+partdown 3
+part "Electrical cabinet" {
+  material "1018 steel"
+  // rough: estimated, the real part is hollow or bought
+  mass 230 kg
+  color "#e9ebea"
+  bought
+
+  param height = 1700 mm in 1600..1800 mm "Cabinet height"
+  // Plinth
+  sketch plinth_plan on xy { outline = rect(780 mm, 380 mm, center: [-2650 mm, 1500 mm]) }
+  plinth = extrude(plinth_plan, 100 mm)
+  // Cabinet
+  sketch body_plan on xy(98 mm) { outline = rect(800 mm, 400 mm, center: [-2650 mm, 1500 mm], corner: 6 mm) }
+  body = extrude(body_plan, height)
+  // Door
+  sketch door_plan on xz(-1301 mm) { outline = rect(760 mm, 1620 mm, center: [-2650 mm, 940 mm], corner: 6 mm) }
+  door = extrude(door_plan, 16 mm)
+  // Handle
+  sketch handle_plan on xz(-1286 mm) { outline = rect(26 mm, 170 mm, center: [-2330 mm, 960 mm], corner: 8 mm) }
+  handle = extrude(handle_plan, 30 mm)
+  // Vents
+  sketch vents_plan on xz(-1285 mm) { outline = repeat(rect(300 mm, 12 mm, center: [0, 0], corner: 4 mm), at: [[-2650 mm, 260 mm], [-2650 mm, 290 mm], [-2650 mm, 320 mm], [-2650 mm, 350 mm], [-2650 mm, 380 mm], [-2650 mm, 410 mm], [-2650 mm, 440 mm]]) }
+  vents = cut(vents_plan, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

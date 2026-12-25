@@ -1,0 +1,30 @@
+partdown 3
+part "Spindle slide" {
+  material "6061-T6"
+  // rough: estimated, the real part is hollow or bought
+  mass 42 kg
+  color "#e9ebea"
+  made by machine then coat
+
+  param height = 560 mm in 520..600 mm "Slide height"
+  // Slide plate
+  sketch plate_plan on xy(1060 mm) { outline = rect(24 mm, 190 mm, center: [-224 mm, -90 mm], corner: 4 mm) }
+  plate = extrude(plate_plan, height)
+  // Lower carriages
+  sketch shoes_plan on xy(1140 mm) { outline = rect(36 mm, 44 mm, center: [-198 mm, -150 mm], corner: 3 mm) - rect(30 mm, 20.8 mm, center: [-184 mm, -150 mm])+rect(36 mm, 44 mm, center: [-198 mm, -30 mm], corner: 3 mm) - rect(30 mm, 20.8 mm, center: [-184 mm, -30 mm]) }
+  shoes = extrude(shoes_plan, 110 mm)
+  // Upper carriages
+  sketch shoes_b_plan on xy(1330 mm) { outline = rect(36 mm, 44 mm, center: [-198 mm, -150 mm], corner: 3 mm) - rect(30 mm, 20.8 mm, center: [-184 mm, -150 mm])+rect(36 mm, 44 mm, center: [-198 mm, -30 mm], corner: 3 mm) - rect(30 mm, 20.8 mm, center: [-184 mm, -30 mm]) }
+  shoes_b = extrude(shoes_b_plan, 110 mm)
+  // Spindle clamp
+  sketch clamp_plan on xy(1100 mm) { outline = rect(150 mm, 170 mm, center: [-290 mm, -90 mm], corner: 16 mm) - circle(d: 125.4 mm, center: [-300 mm, -90 mm]) }
+  clamp = extrude(clamp_plan, 70 mm)
+  // Spindle clamp
+  sketch clamp_b_plan on xy(1250 mm) { outline = rect(150 mm, 170 mm, center: [-290 mm, -90 mm], corner: 16 mm) - circle(d: 125.4 mm, center: [-300 mm, -90 mm]) }
+  clamp_b = extrude(clamp_b_plan, 70 mm)
+  // Lift motor with brake
+  sketch motor_plan on xy(1618 mm) { outline = rect(86 mm, 86 mm, center: [-255 mm, -90 mm], corner: 10 mm) }
+  motor = extrude(motor_plan, 150 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [-300 mm, -90 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

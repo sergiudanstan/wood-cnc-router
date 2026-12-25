@@ -1,0 +1,21 @@
+partdown 3
+part "Dust hood" {
+  material "6061-T6"
+  color "#39434c"
+  made by laser then bend then weld then coat
+
+  param d = 220 mm in 216..226 mm "Hood diameter"
+  // Hood ring
+  sketch ring_plan on xy(968 mm) { outline = circle(d: d, center: [-300 mm, -90 mm]) - circle(d: 207 mm, center: [-300 mm, -90 mm]) }
+  ring = extrude(ring_plan, 42 mm)
+  // Hood top
+  sketch top_plan on xy(1008 mm) { outline = circle(d: d, center: [-300 mm, -90 mm]) - circle(d: 96 mm, center: [-300 mm, -90 mm]) }
+  top = extrude(top_plan, 6 mm)
+  // Suction pipe
+  sketch duct_plan on xy(1010 mm) { outline = circle(d: 96 mm, center: [-420 mm, -90 mm]) - circle(d: 88 mm, center: [-420 mm, -90 mm]) }
+  duct = extrude(duct_plan, 500 mm)
+  // Pipe foot
+  sketch duct_foot_plan on xy(998 mm) { outline = polygon([[-470 mm, -140 mm], [-360 mm, -140 mm], [-360 mm, -40 mm], [-470 mm, -40 mm]], corner: 14 mm) - circle(d: 88 mm, center: [-420 mm, -90 mm]) }
+  duct_foot = extrude(duct_foot_plan, 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

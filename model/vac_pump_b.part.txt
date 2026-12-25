@@ -1,0 +1,29 @@
+partdown 3
+part "Vacuum pump, 250 m3/h" {
+  material "Cast iron" (density: 4500 kg/m3)
+  // rough: estimated, the real part is hollow or bought
+  mass 95 kg
+  color "#2f6fa8"
+  bought
+
+  param length = 520 mm in 480..560 mm "Pump length"
+  // Base frame
+  sketch base_plan on xy { outline = rect(580 mm, 320 mm, center: [-350 mm, 1400 mm], corner: 10 mm) }
+  base = extrude(base_plan, 60 mm)
+  // Pump body
+  sketch body_plan on yz(-630 mm) { outline = circle(d: 290 mm, center: [1400 mm, 203 mm]) }
+  body = extrude(body_plan, 300 mm)
+  // Motor
+  sketch motor_plan on yz(-332 mm) { outline = circle(d: 230 mm, center: [1400 mm, 203 mm]) }
+  motor = extrude(motor_plan, 240 mm)
+  // Fan cover
+  sketch fan_plan on yz(-94 mm) { outline = circle(d: 250 mm, center: [1400 mm, 203 mm]) }
+  fan = extrude(fan_plan, 30 mm)
+  // Inlet filter
+  sketch filter_plan on xy(330 mm) { outline = circle(d: 130 mm, center: [-480 mm, 1400 mm]) }
+  filter = extrude(filter_plan, 190 mm)
+  // Feet
+  sketch feet_plan on xy(56 mm) { outline = repeat(rect(80 mm, 240 mm, center: [0, 0]), at: [[-530 mm, 1400 mm], [-230 mm, 1400 mm]]) }
+  feet = extrude(feet_plan, 50 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

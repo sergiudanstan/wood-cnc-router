@@ -1,0 +1,12 @@
+partdown 3
+part "Brush skirt" {
+  material "Nylon" (density: 400 kg/m3)
+  color "#1f2326"
+  bought
+
+  param length = 78 mm in 60..90 mm "Bristle length"
+  // Bristles around the cutter
+  sketch skirt_plan on xy(890 mm) { outline = circle(d: 206 mm, center: [-300 mm, -90 mm]) - circle(d: 190 mm, center: [-300 mm, -90 mm]) }
+  skirt = extrude(skirt_plan, length)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

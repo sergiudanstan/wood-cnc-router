@@ -1,0 +1,15 @@
+partdown 3
+part "Screw bearings" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#39434c"
+  made by cast then machine
+
+  param bore = 23 mm in 23..25 mm "Bearing bore"
+  // Fixed bearing
+  sketch rear_plan on xz(-930 mm) { outline = rect(76 mm, 90 mm, center: [-109 mm, 1290 mm], corner: 8 mm) - circle(d: bore, center: [-120 mm, 1290 mm]) }
+  rear = extrude(rear_plan, 42 mm)
+  // Free bearing
+  sketch front_plan on xz(888 mm) { outline = rect(76 mm, 90 mm, center: [-109 mm, 1290 mm], corner: 8 mm) - circle(d: bore, center: [-120 mm, 1290 mm]) }
+  front = extrude(front_plan, 42 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

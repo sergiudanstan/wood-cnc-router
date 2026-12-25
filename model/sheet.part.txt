@@ -1,0 +1,13 @@
+partdown 3
+part "Birch plywood sheet" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dcb985"
+  made by cut
+
+  param thick = 18 mm in 15..18 mm "Sheet thickness"
+  // Full sheet
+  sketch sheet_plan on xy(767 mm) { outline = rect(2500 mm, 1250 mm, center: [-220 mm, -75 mm]) }
+  sheet = extrude(sheet_plan, thick)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame along = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Locating pin" {
+  material "4140 steel"
+  color "#dfe3e6"
+  bought
+
+  param lift = 38 mm in 30..60 mm "Pin above the table"
+  // Pin in its guide
+  sketch pin_plan on xy(-46 mm) { outline = circle(d: 20 mm, center: [0, 0]) }
+  pin = extrude(pin_plan, 46 mm)
+  // Raised part
+  sketch tip_plan on xy(-1 mm) { outline = circle(d: 20 mm, center: [0, 0]) }
+  tip = extrude(tip_plan, lift)
+  // Pneumatic cylinder below the table
+  sketch cyl_plan on xy(-140 mm) { outline = rect(40 mm, 40 mm, center: [0, 0], corner: 6 mm) }
+  cyl = extrude(cyl_plan, 95 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
